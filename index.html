@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* ESTILOS SOLICITADOS */
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
+        
+        .vocab-table {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .vocab-table th, .vocab-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+            color: #000000; 
+            font-weight: normal; 
+        }
+        
+        .vocab-table th {
+            background-color: #2c3e50;
+            color: white;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            font-weight: bold; 
+        }
+        
+        .vocab-table tr:nth-child(even) { background-color: #f9f9f9; }
+        .vocab-table tr:hover { background-color: #f1f1f1; }
+
+        .col-audio { text-align: center; width: 100px; }
+        .col-english, .col-spanish { width: 40%; }
+
+        .category-header {
+            background-color: #f0f0f0; 
+            color: #000000; 
+            text-align: center; 
+            font-weight: bold !important; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-top: 1px solid #ccc; 
+            padding: 10px; 
+            font-size: 12px; 
+        }
+
+        .play-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+        
+        .play-btn:hover { background-color: #2980b9; transform: scale(1.1); }
+        .play-btn:active { transform: scale(0.95); }
+        .play-btn svg { width: 14px; height: 14px; fill: white; margin-left: 2px; }
+    </style>
+</head>
+<body>
+
+<table class="vocab-table">
+    <thead>
+        <tr>
+            <th class="col-english">English</th>
+            <th class="col-audio">Audio</th>
+            <th class="col-spanish">Español</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="3" class="category-header">The Environment</td>
+        </tr>
+        <tr>
+            <td>Climate</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('climate')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Clima</td>
+        </tr>
+        <tr>
+            <td>Countryside</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('countryside')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Campo</td>
+        </tr>
+        <tr>
+            <td>Extinct</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('extinct')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Extinguido</td>
+        </tr>
+        <tr>
+            <td>Endangered animals</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('endangered_animals')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>animales en peligro de extinción</td>
+        </tr>
+        <tr>
+            <td>Eco-friendly</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('eco_friendly')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Sostenible</td>
+        </tr>
+        <tr>
+            <td>Forecast</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('forecast')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Previsión</td>
+        </tr>
+        <tr>
+            <td>Freezing</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('freezing')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Congelado</td>
+        </tr>
+        <tr>
+            <td>Global</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('global')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Mundial / global</td>
+        </tr>
+        <tr>
+            <td>Heatwave</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('heatwave')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Ola de calor</td>
+        </tr>
+        <tr>
+            <td>Litter</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('litter')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Basura</td>
+        </tr>
+        <tr>
+            <td>Mammal</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('mammal')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Mamífero</td>
+        </tr>
+        <tr>
+            <td>Origin</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('origin')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Origen</td>
+        </tr>
+        <tr>
+            <td>Pollution</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('pollution')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Contaminación</td>
+        </tr>
+        <tr>
+            <td>Planet</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('planet')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Planeta</td>
+        </tr>
+        <tr>
+            <td>Preserve</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('preserve')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Conservar</td>
+        </tr>
+        <tr>
+            <td>Recycle</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('recycle')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Reciclar</td>
+        </tr>
+        <tr>
+            <td>Reptile</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('reptile')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Reptil</td>
+        </tr>
+        <tr>
+            <td>Rescue</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('rescue')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Rescatar</td>
+        </tr>
+        <tr>
+            <td>Satellite</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('satellite')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Satélite</td>
+        </tr>
+        <tr>
+            <td>Solar system</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('solar_system')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Sistema solar</td>
+        </tr>
+        <tr>
+            <td>Species</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('species')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Especies</td>
+        </tr>
+        <tr>
+            <td>Thunder</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('thunder')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Truenos</td>
+        </tr>
+        <tr>
+            <td>Wild</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('wild')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Salvaje</td>
+        </tr>
+        <tr>
+            <td>Wildlife</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('wildlife')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>fauna</td>
+        </tr>
+        <tr>
+            <td>Weather</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('weather')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Tiempo (atmosférico)</td>
+        </tr>
+        <tr>
+            <td>Lightning</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('lightning')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Relámpago</td>
+        </tr>
+        <tr>
+            <td>Earthquake</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('earthquake')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Terremoto</td>
+        </tr>
+        <tr>
+            <td>Drought</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('drought')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Sequía</td>
+        </tr>
+        <tr>
+            <td>Volcanic eruption</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('volcanic_eruption')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Erupción volcánica</td>
+        </tr>
+        <tr>
+            <td>Tsunami</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('tsunami')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Tsunami</td>
+        </tr>
+        <tr>
+            <td>Forest fire</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('forest_fire')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Incendio forestal</td>
+        </tr>
+        <tr>
+            <td>Hurricane</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('hurricane')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Huracán</td>
+        </tr>
+        <tr>
+            <td>Flood</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('flood')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Inundación</td>
+        </tr>
+
+        <tr>
+            <td colspan="3" class="category-header">Phrasal Verbs</td>
+        </tr>
+        <tr>
+            <td>Blow up</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('blow_up')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Explotar</td>
+        </tr>
+        <tr>
+            <td>Clear up</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('clear_up')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Limpiar /despejar</td>
+        </tr>
+        <tr>
+            <td>Keep out</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('keep_out')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Prohibir la entrada</td>
+        </tr>
+        <tr>
+            <td>Put out</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('put_out')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Apagar /extinguir un fuego</td>
+        </tr>
+        <tr>
+            <td>Build up</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('build_up')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Levantar / construir (un edificio)</td>
+        </tr>
+
+        <tr>
+            <td colspan="3" class="category-header">Expressions</td>
+        </tr>
+        <tr>
+            <td>Be afraid of</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('be_afraid_of')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Tener miedo de</td>
+        </tr>
+        <tr>
+            <td>Be aware of</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('be_aware_of')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Ser consciente de</td>
+        </tr>
+        <tr>
+            <td>Be enthusiastic about</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('be_enthusiastic_about')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Estar entusiasmado/a con</td>
+        </tr>
+        <tr>
+            <td>Be short of</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('be_short_of')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Tener poco de</td>
+        </tr>
+        <tr>
+            <td>Escape from</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('escape_from')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Escapar de</td>
+        </tr>
+        <tr>
+            <td>Prevent somebody from something</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('prevent_somebody_from_something')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Evitar que alguien haga algo</td>
+        </tr>
+        <tr>
+            <td>Save something from</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('save_something_from')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Salvar algo de</td>
+        </tr>
+        <tr>
+            <td>Think about</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('think_about')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Pensar sobre</td>
+        </tr>
+        <tr>
+            <td>Worry about</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('worry_about')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Preocuparse por</td>
+        </tr>
+        <tr>
+            <td>An increase in</td>
+            <td class="col-audio"><button class="play-btn" onclick="playAudio('an_increase_in')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></td>
+            <td>Un aumento en</td>
+        </tr>
+    </tbody>
+</table>
+
+<script>
+    function playAudio(fileName) {
+        const audio = new Audio(fileName + '.mp3');
+        audio.play().catch(error => {
+            console.error("Archivo no encontrado: " + fileName + ".mp3");
+        });
+    }
+</script>
+
+</body>
+</html>
